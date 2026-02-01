@@ -1,0 +1,15 @@
+{
+  "enchantment.imagine_byte_mod_forge.self_destruct": "Self Destruct",
+  "enchantment.imagine_byte_mod_forge.self_destruct.desc": "Press M to kill all nearby entities, consumes durability",
+
+  "key.category.imagine_byte_mod_forge": "Imagine Byte Mod",
+  "key.imagine_byte_mod_forge.self_destruct": "Activate Self Destruct",
+
+  "message.imagine_byte_mod_forge.weapon_destroyed": "Weapon was destroyed while activating self-destruct!",
+  "message.imagine_byte_mod_forge.durability_insufficient": "Insufficient weapon durability! Activation requires %d durability, currently has %d remaining",
+  "message.imagine_byte_mod_forge.self_destruct_success": "Self-destruct activated successfully! Eliminated %d entities, %s",
+  "message.imagine_byte_mod_forge.creative_no_durability": "Creative mode does not consume durability",
+  "message.imagine_byte_mod_forge.indestructible_no_durability": "Item is indestructible, no durability consumed",
+  "message.imagine_byte_mod_forge.durability_consumed": "Consumed %d durability",
+  "message.imagine_byte_mod_forge.need_enchantment": "Need to hold a weapon with Self Destruct enchantment"
+}

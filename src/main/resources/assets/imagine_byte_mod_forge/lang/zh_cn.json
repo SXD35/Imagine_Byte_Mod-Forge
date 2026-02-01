@@ -1,0 +1,15 @@
+{
+  "enchantment.imagine_byte_mod_forge.self_destruct": "同归于尽",
+  "enchantment.imagine_byte_mod_forge.self_destruct.desc": "按M键杀死周围所有生物，消耗耐久度",
+
+  "key.category.imagine_byte_mod_forge": "想象字节模组",
+  "key.imagine_byte_mod_forge.self_destruct": "触发同归于尽",
+
+  "message.imagine_byte_mod_forge.weapon_destroyed": "武器在发动同归于尽时被摧毁了！",
+  "message.imagine_byte_mod_forge.durability_insufficient": "武器耐久度不足！发动需要 %d 点耐久度，当前剩余 %d 点",
+  "message.imagine_byte_mod_forge.self_destruct_success": "同归于尽发动成功！消灭了 %d 个实体，%s",
+  "message.imagine_byte_mod_forge.creative_no_durability": "创造模式下不消耗耐久度",
+  "message.imagine_byte_mod_forge.indestructible_no_durability": "物品不可损坏，未消耗耐久度",
+  "message.imagine_byte_mod_forge.durability_consumed": "消耗了 %d 点耐久度",
+  "message.imagine_byte_mod_forge.need_enchantment": "需要手持带有同归于尽附魔的武器"
+}
