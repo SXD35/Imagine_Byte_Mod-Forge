@@ -1,7 +1,7 @@
 package com.SXD.imagine_byte_mod_forge;
 
+import com.SXD.imagine_byte_mod_forge.enchantment.KamikazeEnchantment;
 import com.SXD.imagine_byte_mod_forge.enchantment.SelfDestructEnchantment;
-import com.SXD.imagine_byte_mod_forge.config.ModKeyBindings;
 import com.SXD.imagine_byte_mod_forge.network.SelfDestructPacket;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraftforge.common.MinecraftForge;
@@ -26,7 +26,6 @@ public class Imagine_Byte_Mod_Forge {
     public static final String MOD_ID = "imagine_byte_mod_forge";
     public static final Logger LOGGER = LogManager.getLogger();
 
-    // 注册附魔
     public static final DeferredRegister<Enchantment> ENCHANTMENTS =
             DeferredRegister.create(ForgeRegistries.ENCHANTMENTS, MOD_ID);
 
@@ -34,41 +33,34 @@ public class Imagine_Byte_Mod_Forge {
             ENCHANTMENTS.register("self_destruct",
                     () -> new SelfDestructEnchantment(Enchantment.Rarity.RARE));
 
-    // 网络通信通道
+    public static final RegistryObject<Enchantment> KAMIKAZE_ENCHANTMENT =
+            ENCHANTMENTS.register("kamikaze",
+                    () -> new KamikazeEnchantment(Enchantment.Rarity.UNCOMMON));
+
     private static final String PROTOCOL_VERSION = "1";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
-            Imagine_Byte_Mod_Forge.rl("main"),
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(MOD_ID, "main"),
             () -> PROTOCOL_VERSION,
             PROTOCOL_VERSION::equals,
             PROTOCOL_VERSION::equals
     );
 
-    public static net.minecraft.resources.ResourceLocation rl(String path) {
-        return new net.minecraft.resources.ResourceLocation(MOD_ID, path);
-    }
-
+    @SuppressWarnings("removal")
     public Imagine_Byte_Mod_Forge() {
         final IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
         final IEventBus forgeEventBus = MinecraftForge.EVENT_BUS;
 
-        // 注册附魔
         ENCHANTMENTS.register(modEventBus);
-
-        // 注册事件监听器
         forgeEventBus.register(this);
 
-        // 注册客户端事件
         modEventBus.addListener(this::clientSetup);
-
-        // 注册通用设置事件
         modEventBus.addListener(this::commonSetup);
 
-        LOGGER.info("{} mod construction is starting!", MOD_ID);
+        LOGGER.info("Imagine Byte Mod v{} 初始化完成！", "1.2.0");
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
-            // 注册网络包
             int packetId = 0;
             CHANNEL.registerMessage(
                     packetId++,
@@ -78,15 +70,15 @@ public class Imagine_Byte_Mod_Forge {
                     SelfDestructPacket::handle,
                     Optional.of(NetworkDirection.PLAY_TO_SERVER)
             );
-
-            LOGGER.info("Common setup completed for {}", MOD_ID);
+            LOGGER.info("网络通道注册成功。");
         });
     }
 
     private void clientSetup(final FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
-            ModKeyBindings.register();
-            LOGGER.info("Client setup completed for {}", MOD_ID);
+            com.SXD.imagine_byte_mod_forge.client.ModKeyBinds.register();
+            com.SXD.imagine_byte_mod_forge.client.KamikazeMusicManager.registerMusic();
+            LOGGER.info("客户端设置完成。");
         });
     }
 }

@@ -1,15 +1,20 @@
 {
   "enchantment.imagine_byte_mod_forge.self_destruct": "同歸於盡",
-  "enchantment.imagine_byte_mod_forge.self_destruct.desc": "按M鍵殺死周圍所有生物，消耗耐久度",
-
+  "enchantment.imagine_byte_mod_forge.self_destruct.desc": "按M鍵殺死周圍實體，消耗耐久度。只限劍和斧。",
+  "enchantment.imagine_byte_mod_forge.kamikaze": "神風敢死隊",
+  "enchantment.imagine_byte_mod_forge.kamikaze.desc": "飛行時：生命值減為半顆心，飽食度全滿，自動獲得煙花火箭。任何傷害都會觸發爆炸（1級=1個TNT）。只限鞘翅。",
   "key.category.imagine_byte_mod_forge": "想像字節模組",
   "key.imagine_byte_mod_forge.self_destruct": "觸發同歸於盡",
+  "subtitles.imagine_byte_mod_forge.kamikaze_music": "神風敢死隊背景音樂",
 
-  "message.imagine_byte_mod_forge.weapon_destroyed": "武器在發動同歸於盡時被摧毀了！",
-  "message.imagine_byte_mod_forge.durability_insufficient": "武器耐久度不足！發動需要 %d 點耐久度，當前剩餘 %d 點",
-  "message.imagine_byte_mod_forge.self_destruct_success": "同歸於盡發動成功！消滅了 %d 個實體，%s",
-  "message.imagine_byte_mod_forge.creative_no_durability": "創造模式下不消耗耐久度",
-  "message.imagine_byte_mod_forge.indestructible_no_durability": "物品不可損壞，未消耗耐久度",
-  "message.imagine_byte_mod_forge.durability_consumed": "消耗了 %d 點耐久度",
-  "message.imagine_byte_mod_forge.need_enchantment": "需要手持帶有同歸於盡附魔的武器"
+  "message.imagine_byte_mod_forge.weapon_destroyed": "§c武器已損壞！",
+  "message.imagine_byte_mod_forge.durability_insufficient": "§e需要 %d 點耐久度，只剩 %d 點",
+  "message.imagine_byte_mod_forge.self_destruct_success": "§a同歸於盡！消滅了 %d 個實體。%s",
+  "message.imagine_byte_mod_forge.creative_no_durability": "§b創造模式：冇消耗",
+  "message.imagine_byte_mod_forge.indestructible_no_durability": "§b不可損壞物品",
+  "message.imagine_byte_mod_forge.durability_consumed": "§7消耗咗 %d 點耐久度",
+  "message.imagine_byte_mod_forge.need_enchantment": "§6劍或斧需要同歸於盡附魔",
+
+  "message.imagine_byte_mod_forge.kamikaze_activated": "§c神風模式已啟動！",
+  "message.imagine_byte_mod_forge.kamikaze_deactivated": "§a神風模式已關閉"
 }

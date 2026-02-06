@@ -1,0 +1,11 @@
+{
+  "kamikaze_music": {
+    "sounds": [
+      {
+        "name": "imagine_byte_mod_forge:kamikaze_music",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.imagine_byte_mod_forge.kamikaze_music"
+  }
+}
